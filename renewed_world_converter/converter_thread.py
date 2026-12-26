@@ -11,10 +11,11 @@ class ConverterThread(QThread):
     log_signal = pyqtSignal(str)
     done_signal = pyqtSignal()
 
-    def __init__(self, legacy_path, renewed_path):
+    def __init__(self, legacy_path, renewed_path, use_extended_conversions):
         super().__init__()
         self.legacy_path = legacy_path
         self.renewed_path = renewed_path
+        self.use_extended_conversions = use_extended_conversions
 
     def run(self):
         legacy_name = os.path.basename(self.legacy_path.rstrip("/\\"))
@@ -24,7 +25,7 @@ class ConverterThread(QThread):
         self.log_signal.emit(f"Using temporary working directory: {temp_dir}")
 
         # Extract JAR + Conversions.json into it
-        jar_path, conv_path = extract_resources(temp_dir)
+        jar_path, conv_path = extract_resources(temp_dir, self.use_extended_conversions)
         self.log_signal.emit("Extracted converter resources.")
 
         # Copy legacy world (BLOCKING)

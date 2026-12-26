@@ -1,4 +1,5 @@
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLineEdit, QTextEdit, QLabel, QFileDialog
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLineEdit, QTextEdit, QLabel, QFileDialog, \
+    QCheckBox
 from renewed_world_converter.converter_thread import ConverterThread
 
 class ConverterGUI(QWidget):
@@ -34,6 +35,10 @@ class ConverterGUI(QWidget):
         self.log_box.setReadOnly(True)
         layout.addWidget(self.log_box)
 
+        # Optional Checkbox - Extended Conversions
+        self.extended_conversions = QCheckBox("Convert for Renewed Extended")
+        layout.addWidget(self.extended_conversions)
+
         # Convert button
         self.convert_button = QPushButton("Convert")
         self.convert_button.clicked.connect(self.run_conversion)
@@ -61,7 +66,7 @@ class ConverterGUI(QWidget):
         self.convert_button.setEnabled(False)
 
         # Use these temporary relative paths
-        self.thread = ConverterThread(legacy_path, renewed_path)
+        self.thread = ConverterThread(legacy_path, renewed_path, self.extended_conversions.isChecked())
         self.thread.log_signal.connect(self.append_log)
         self.thread.done_signal.connect(lambda: self.conversion_done())
         self.thread.start()
