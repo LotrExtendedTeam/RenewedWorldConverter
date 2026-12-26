@@ -5,6 +5,8 @@ LegacyWorldConverter-all.jar is an uber-jar with all required dependencies based
 
 Conversions.json is also based on his latest from that date.
 
+Extended_Conversions.json is a file based off Conversions.json that adds support for additional blocks, items, and entities supported by Renewed Extended. Updating this file to include everything in the latest builds could take a while. Pull Requests/contributions are welcome!
+
 ## Features/Todo
 - [X] Create initial GUI wrapper
 - [X] Conversion correctly works in a Temp folder on Windows
@@ -12,7 +14,7 @@ Conversions.json is also based on his latest from that date.
 - [X] Auto copy the converted Legacy world to the same directory as the Renewed world was in
 - [X] Create an updated silent version of LegacyWorldConverter-all.jar that only prints out progress
 - [ ] Add a progress bar that listens to the output
-- [ ] Create an ExtendedConversions.json that adds support for Renewed Extended and include a checkbox to allow it to be used
+- [X] Create an Extended_Conversions.json that adds support for Renewed Extended and include a checkbox to allow it to be used
 - [ ] Add a Welcome menu that explains you will need to create a World in Renewed to use as the basis of your conversion, includes information about the authors, and has the Renewed Extended Team logo.
 - [ ] Print the output to a log file in Temp
 - [ ] Add support for CLI usage
